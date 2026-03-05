@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="./src/output.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
+        integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw=="
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap"
+        rel="stylesheet">
+    <style>
+        * {
+            font-family: "Poppins", sans-serif;
+        }
+    </style>
+
+</head>
+
+
+<body>
+    <div class="background  relative w-full h-screen bg-blue-300 flex justify-center  pt-10">
+        <div class="container w-[60%]  h-[50%] ">
+            <div class="top w-full  flex justify-between">
+                <h1 class="text-3xl font-bold ">Task List</h1>
+                <button id="btn-add-show" class="btn bg-purple-600 text-white px-3 py-2 rounded-md"> Add Task</button>
+            </div>
+            <div
+                class="status w-full h-20 rounded-2xl shadow-2xl  bg-white my-10 flex justify-between items-center p-10">
+                <div class=" w-[25%] font-bold text-xl text-blue-500">Task</div>
+                <div class="font-bold text-xl text-blue-500">Priority</div>
+                <div class="font-bold text-xl text-blue-500">Status</div>
+                <div class="font-bold text-xl text-amber-500">Action</div>
+            </div>
+            <div id="all-information-container">
+
+            </div>
+
+        </div>
+
+        <div id="show-addContent"
+            class=" absolute-bg w-full h-screen absolute top-0 bg-black/50 flex justify-center items-center  transition-all ease-in  ">
+            <div class="card w-120 h-auto bg-white rounded-xl ">
+                <div class="title w-full  flex justify-between px-5 pt-5">
+                    <h2 class="font-bold">Add Task</h2>
+                    <i id="hide-content" class="fa-solid fa-x  text-sm"></i>
+                </div>
+                <div class="input  px-5 pt-3 ">
+                    <label for="" class="font-bold text-md">Task</label> <br>
+                    <input type="text" name="" id="task" placeholder="Web Homework"
+                        class=" mt-2 border border-blue-400 p-1 rounded-xl placeholder:text-[12px] w-[70%] placeholder:p-2  outline-blue-400 ">
+                </div>
+                <div class="priority px-5 pt-4">
+                    <label for="" class="font-bold text-md">Priority</label> <br>
+                    <input type="button" value="High" id="high"
+                        class="priority-btn px-5 py-1 rounded-xl border-2 border-red-500  text-red-500  mt-2 mr-2  text-[13px] hover:bg-red-500 hover:text-white">
+                    <input type="button" value="meduim" id="meduim"
+                        class=" priority-btn  px-1.5 py-1 rounded-xl border-2 border-orange-500  text-orange-500  mt-2 mr-2 text-[13px]  hover:bg-orange-500 hover:text-white">
+                    <input type="button" value="Low" id="low"
+                        class=" priority-btn  px-5 py-1 rounded-xl border-2 border-green-500  text-green-500 mt-2 text-[13px]  hover:bg-green-500 hover:text-white ">
+                </div>
+                <div class="Status px-5 pt-4">
+                    <label for="" class="font-bold text-md">Status</label> <br>
+                    <input type="button" value="To Do"
+                        class="  statusBtn px-5 py-1 rounded-xl border-2 border-blue-500  text-blue-500 mt-2 mr-2  text-[13px]">
+                    <input type="button" value="Progress"
+                        class=" statusBtn  px-1.5 py-1 rounded-xl border-2 border-blue-500  text-blue-500 mt-2 mr-2 text-[13px] ">
+                    <input type="button" value="Done"
+                        class="statusBtn px-5 py-1 rounded-xl border-2 border-blue-500  text-blue-500 mt-2 text-[13px] x">
+                </div>
+                <div class="btn-add w-full flex justify-end p-5">
+                    <input type="button" value="Add" id="btn-add-info"
+                        class=" px-5 py-1 rounded-xl border-2 bg-blue-500 text-white mt-2 text-[13px] ">
+                </div>
+
+
+
+            </div>
+
+
+        </div>
+
+
+
+
+    </div>
+    <div id="delete-modal" class="hidden fixed inset-0 bg-black/50 flex justify-center items-center z-50">
+        <div class="bg-white p-8 rounded-3xl w-96 text-center shadow-2xl">
+            <h2 class="text-red-600 font-bold text-2xl mb-4">Are you sure ?</h2>
+            <div class="text-red-600 text-6xl mb-6">
+                <i class="fa-solid fa-triangle-exclamation"></i>
+            </div>
+            <div class="flex justify-center gap-4">
+                <button id="confirm-delete" class="bg-red-500 text-white px-8 py-2 rounded-xl font-bold">Yes</button>
+                <button id="cancel-delete" class="bg-blue-500 text-white px-8 py-2 rounded-xl font-bold">No</button>
+            </div>
+        </div>
+    </div>
+    <script src="./script.js"></script>
+</body>
+
+</html>
